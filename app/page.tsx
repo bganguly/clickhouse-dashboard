@@ -506,12 +506,6 @@ export default function Dashboard() {
         </div>
       )}
       <main className="w-full px-5 py-8">
-        <header className="mb-6">
-          <p className="text-sm text-gray-500">
-            Live aggregates, search, and event stream.
-          </p>
-        </header>
-
         <div className="flex flex-col gap-6 lg:flex-row">
           <FilterSidebar
             value={filters}
