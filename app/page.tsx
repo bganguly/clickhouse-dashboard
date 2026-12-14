@@ -443,65 +443,68 @@ export default function Dashboard() {
             gap: "0.75rem",
           }}
         >
-          {dbStatus && (
-            <div
-              className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm"
-              style={
-                dbStatus === "waking"
-                  ? {
-                      background: "rgba(251,191,36,0.12)",
-                      border: "1px solid rgba(251,191,36,0.30)",
-                      color: "#fbbf24",
-                    }
-                  : {
-                      background: "rgba(34,197,94,0.12)",
-                      border: "1px solid rgba(34,197,94,0.30)",
-                      color: "#4ade80",
-                    }
-              }
-            >
-              {dbStatus === "waking" ? (
-                <>
-                  <svg
-                    className="h-4 w-4 shrink-0 animate-spin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeDasharray="60"
-                      strokeDashoffset="20"
-                    />
-                  </svg>
-                  <span className="hidden sm:inline">DB waking —</span>
-                  <span className="font-mono tabular-nums opacity-70">
-                    {(wakeMs / 1000).toFixed(1)}s
-                  </span>
-                </>
-              ) : (
-                <>
-                  <svg
-                    className="h-4 w-4 shrink-0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span className="hidden sm:inline">DB live</span>
-                </>
-              )}
-            </div>
-          )}
           <PerfTimer ms={perfMs} settled={perfSettled} />
           <ThemeToggle />
         </div>
       </nav>
+      {dbStatus && (
+        <div
+          className="mx-auto mb-0 flex items-center gap-2 rounded-md px-3 py-1.5 text-sm w-fit"
+          style={{
+            position: "sticky",
+            top: "3.5rem",
+            zIndex: 30,
+            ...(dbStatus === "waking"
+              ? {
+                  background: "rgba(251,191,36,0.12)",
+                  border: "1px solid rgba(251,191,36,0.30)",
+                  color: "#fbbf24",
+                }
+              : {
+                  background: "rgba(34,197,94,0.12)",
+                  border: "1px solid rgba(34,197,94,0.30)",
+                  color: "#4ade80",
+                }),
+          }}
+        >
+          {dbStatus === "waking" ? (
+            <>
+              <svg
+                className="h-4 w-4 shrink-0 animate-spin"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeDasharray="60"
+                  strokeDashoffset="20"
+                />
+              </svg>
+              <span>DB waking —</span>
+              <span className="font-mono tabular-nums opacity-70">
+                {(wakeMs / 1000).toFixed(1)}s
+              </span>
+            </>
+          ) : (
+            <>
+              <svg
+                className="h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>DB live</span>
+            </>
+          )}
+        </div>
+      )}
       <main className="w-full px-5 py-8">
         <header className="mb-6">
           <p className="text-sm text-gray-500">

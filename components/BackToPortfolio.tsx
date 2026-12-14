@@ -38,7 +38,7 @@ export default function BackToPortfolio() {
       >
         <path d="M19 12H5M5 12l7-7M5 12l7 7" />
       </svg>
-      Portfolio
+      <span className="hidden sm:inline">Portfolio</span>
     </a>
   );
 }

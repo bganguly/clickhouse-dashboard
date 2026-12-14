@@ -18,7 +18,15 @@ function applyTheme(theme: Theme): void {
 
 function SunIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
     </svg>
@@ -27,7 +35,15 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
   );
@@ -35,7 +51,15 @@ function MoonIcon() {
 
 function MonitorIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
       <rect x="2" y="3" width="20" height="14" rx="2" />
       <path d="M8 21h8M12 17v4" />
     </svg>
@@ -77,35 +101,53 @@ export default function ThemeToggle() {
     applyTheme(next);
   };
 
+  const cycleTheme = () => {
+    const idx = OPTIONS.findIndex((o) => o.value === theme);
+    select(OPTIONS[(idx + 1) % OPTIONS.length].value);
+  };
+
+  const current = OPTIONS.find((o) => o.value === theme) ?? OPTIONS[2];
+
   return (
-    <div
-      data-testid="theme-toggle"
-      role="group"
-      aria-label="Theme"
-      className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 dark:border-gray-700 dark:bg-gray-900"
-    >
-      {OPTIONS.map((opt) => {
-        const active = mounted && theme === opt.value;
-        return (
-          <button
-            key={opt.value}
-            type="button"
-            onClick={() => select(opt.value)}
-            aria-pressed={active}
-            aria-label={opt.label}
-            title={opt.label}
-            data-theme-option={opt.value}
-            className={[
-              "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
-              active
-                ? "bg-indigo-600 text-white"
-                : "text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
-            ].join(" ")}
-          >
-            {opt.icon}
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <button
+        type="button"
+        onClick={cycleTheme}
+        aria-label={`Theme: ${current.label}`}
+        title={`Theme: ${current.label}`}
+        className="sm:hidden flex h-7 w-7 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+      >
+        {mounted ? current.icon : <MonitorIcon />}
+      </button>
+      <div
+        data-testid="theme-toggle"
+        role="group"
+        aria-label="Theme"
+        className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 dark:border-gray-700 dark:bg-gray-900"
+      >
+        {OPTIONS.map((opt) => {
+          const active = mounted && theme === opt.value;
+          return (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => select(opt.value)}
+              aria-pressed={active}
+              aria-label={opt.label}
+              title={opt.label}
+              data-theme-option={opt.value}
+              className={[
+                "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
+                active
+                  ? "bg-indigo-600 text-white"
+                  : "text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+              ].join(" ")}
+            >
+              {opt.icon}
+            </button>
+          );
+        })}
+      </div>
+    </>
   );
 }
